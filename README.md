@@ -23,3 +23,14 @@ Table `order_items_enriched`, clustered by `order_month`. Query: GMV by category
 
 Almost no difference, as expected: with 112k rows in a single file, there are no files to skip.
 The gain shows up on tables with many files and millions of rows, where Spark reads only the files for the filtered month.
+
+## Delta Lake: incremental load and time travel
+
+**Incremental MERGE:** a new batch of 100 orders was dropped into the landing zone. Auto Loader picked up only the new file, and `MERGE INTO` on `silver.orders` inserted 100 rows and updated 99,441 (same values). Total: 99,541.
+
+**Time travel:** I deleted all canceled orders on purpose (625 rows, table dropped to 98,916), then ran `RESTORE TABLE ... TO VERSION AS OF 3` and the table returned to 99,541 rows.
+
+![History](docs/history.png)
+![Delete](docs/delete.png)
+![After delete](docs/count_after_delete.png)
+![After restore](docs/count after restore.png)
