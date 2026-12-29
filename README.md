@@ -1,6 +1,9 @@
 # databricks-olist-lakehouse
 ## Spark Optimization
 
+![CI](https://github.com/ygorguerra1996-collab/databricks-olist-lakehouse/actions/workflows/ci.yml/badge.svg)
+
+
 ### Broadcast join vs sort-merge join
 Join between `order_items` (112k rows) and `sellers` (~3k rows), counting the result, 2nd run:
 
