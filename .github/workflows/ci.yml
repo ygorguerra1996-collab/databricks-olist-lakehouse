@@ -1,24 +1,24 @@
-name: CI
+name: CI  # nome do workflow, aparece na aba Actions e no badge
 
-on:
+on: # QUANDO o robô roda
   push:
-    branches: [main]
-  pull_request:
+    branches: [main] # a cada push na branch main
+  pull_request: # e a cada pull request
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+jobs: # O QUE o robô faz
+  test: # nome do job (pode ser qualquer um)
+    runs-on: ubuntu-latest # roda em uma máquina virtual Linux do GitHub
+    steps: # os passos, em ordem
+      - uses: actions/checkout@v4 # baixa o código do repo para a máquina
+      - uses: actions/setup-java@v4 # instala o Java (o Spark precisa dele)
         with:
-          distribution: temurin
-          java-version: "17"
-      - uses: actions/setup-python@v5
+          distribution: temurin # qual versão de Java usar (Temurin é uma distribuição gratuita)
+          java-version: "17" # versão 17
+      - uses: actions/setup-python@v5 # instala o Python
         with:
-          python-version: "3.11"
-          cache: pip
-          cache-dependency-path: requirements-dev.txt
-      - run: pip install -r requirements-dev.txt
-      - run: ruff check src tests
-      - run: pytest -v
+          python-version: "3.11" # versão 3.11
+          cache: pip # guarda os pacotes baixados para o próximo run ser mais rápido
+          cache-dependency-path: requirements-dev.txt # o cache só é refeito se esse arquivo mudar
+      - run: pip install -r requirements-dev.txt # instala o pyspark, o pytest e o ruff
+      - run: ruff check src tests  # confere o estilo e erros simples do código nas pastas src e tests
+      - run: pytest -v # roda os testes (o -v mostra o nome de cada um)
