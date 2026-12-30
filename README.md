@@ -84,8 +84,8 @@ The whole pipeline runs as a **Databricks Job** with four chained tasks: `bronze
 All canceled orders were deleted on purpose (625 rows, table dropped to 98,916). `RESTORE TABLE ... TO VERSION AS OF 3` brought the table back to 99,541 rows.
 
 ![Delta history](docs/history.png)
-![After delete](docs/count-after-delete.png)
-![After restore](docs/count-after-restore.png)
+![After delete](docs/count_after_delete.png)
+![After restore](docs/count_after_restore.png)
 
 ### Data quality: two layers
 - **Row-level validation** (`src/quality.py`): a reusable `validate(df, rules)` function that takes rules written as SQL expressions and splits a DataFrame into valid rows and invalid rows. Invalid rows carry the list of rules they broke and go to `silver.quarantine`. The Olist data is clean, so the quarantine is empty in the real run; the unit tests prove the function works on dirty data.
@@ -139,12 +139,6 @@ Almost no difference, as expected: with 112k rows in a single file there are no 
 
 ## Answers to the business questions
 
-<<<<<<< Updated upstream
-![History](docs/history.png)
-![Delete](docs/delete.png)
-![After delete](docs/count_after_delete.png)
-![After restore](docs/count after restore.png)
-=======
 ### 1. Revenue by month, category and state
 
 ```sql
@@ -231,4 +225,3 @@ Free Edition limits to keep in mind: serverless compute only, a daily compute qu
 - **Review score weighting.** `nota_media` is averaged per item, so an order with several items counts its score several times. Deduplicating by order first would fix it.
 - **Gold tables use full `overwrite`.** Fine at this size; incremental gold loads would be the next step for larger volumes.
 - **Possible extensions:** Lakeflow Spark Declarative Pipelines with expectations, an AI/BI dashboard on the gold tables, Databricks Asset Bundles to deploy the Job as code, and Unity Catalog governance (comments, tags, grants).
->>>>>>> Stashed changes
