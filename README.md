@@ -81,10 +81,18 @@ The whole pipeline runs as a **Databricks Job** with four chained tasks: `bronze
 | Final row count | 99,541 |
 
 ### Time travel and recovery
+
 All canceled orders were deleted on purpose (625 rows, table dropped to 98,916). `RESTORE TABLE ... TO VERSION AS OF 3` brought the table back to 99,541 rows.
 
+### Time travel
+
+Table below shows the timetravel with the delete and later the restore
 ![Delta history](docs/history.png)
+
+### Delete
 ![After delete](docs/count_after_delete.png)
+
+### Restore
 ![After restore](docs/count_after_restore.png)
 
 ### Data quality: two layers
@@ -195,7 +203,7 @@ ORDER BY cohort_month;
 SELECT ROUND(SUM(voltou_90d) / SUM(total_clientes_inicial) * 100, 2) AS pct_returned_within_90d
 FROM portfolio.gold.customer_cohorts;
 ```
-
+![general](docs/general_retention.png)
 
 
 ## How to run
