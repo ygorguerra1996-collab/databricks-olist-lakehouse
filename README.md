@@ -1,4 +1,4 @@
-# Olist Lakehouse: Databricks + PySpark
+# Olist Lakehouse: Databricks + PySpark + AI/Dashboards with Genie
 
 ![CI](https://github.com/ygorguerra1996-collab/databricks-olist-lakehouse/actions/workflows/ci.yml/badge.svg)
 
@@ -13,6 +13,14 @@ You are the data engineer at a Brazilian marketplace. Leadership wants to answer
 3. Do customers come back to buy again? What is the retention by first-purchase cohort?
 
 **Dataset:** [Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle), 9 relational CSV files, ~100k orders from 2016 to 2018.
+
+## Dashboard
+
+This dashboard was developed in Databricks with Genie AI (in only 1 day). It seeks to answer a part of the business questions, giving an overview of the business, while the queries below in this README answer the rest of them
+
+![dash](docs/dashboard-ready.png)
+
+Note: Sellers with less than 3 late deliveries were excluded from the graph in order to bring more impactfull cases to the business. Avoiding to bring noise to the graph (i.e. sellers with 1 sell and 1 delay)
 
 ## Architecture
 
